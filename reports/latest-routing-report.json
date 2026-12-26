@@ -1,0 +1,232 @@
+{
+  "reportId": "cr_1798252513078",
+  "generatedAt": "2026-12-26T02:35:13.078Z",
+  "network": {
+    "name": "BNB Smart Chain Testnet",
+    "chainId": 97,
+    "rpcUrl": "https://bsc-testnet-rpc.publicnode.com",
+    "inspectAddress": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd"
+  },
+  "nym": {
+    "sdkPackage": "@nymproject/mix-fetch@3.1.2",
+    "tunnelSetupMs": 5892,
+    "tunnelState": "[object Promise]"
+  },
+  "ipComparison": {
+    "echoService": "https://api.ipify.org?format=json",
+    "clearnetIp": "94.192.72.174",
+    "mixnetIp": "185.93.223.234",
+    "ipMasked": true
+  },
+  "antiBypassCheck": {
+    "passed": true,
+    "strictModeActive": true,
+    "attemptedUrl": "https://bsc-testnet-rpc.publicnode.com",
+    "blockedCode": "BLOCKED_CLEARNET_BYPASS",
+    "clearnetBytesSent": 0,
+    "message": "Leak probe PASSED: unauthorized clearnet call intercepted with 0 bytes sent.",
+    "checkedAt": "2026-12-26T02:35:13.078Z"
+  },
+  "flows": [
+    {
+      "flowId": "ip_echo",
+      "label": "Origin IP Echo Verification",
+      "endpoint": "https://api.ipify.org?format=json",
+      "clearnet": {
+        "flowId": "ip_echo",
+        "label": "Origin IP Echo Verification",
+        "endpoint": "https://api.ipify.org?format=json",
+        "transport": "clearnet",
+        "ok": true,
+        "latencyMs": 53,
+        "summary": "Observed IP 94.192.72.174",
+        "data": {
+          "ip": "94.192.72.174"
+        }
+      },
+      "mixnet": {
+        "flowId": "ip_echo",
+        "label": "Origin IP Echo Verification",
+        "endpoint": "https://api.ipify.org?format=json",
+        "transport": "mixnet",
+        "ok": true,
+        "latencyMs": 7963,
+        "summary": "Observed IP 185.93.223.234",
+        "data": {
+          "ip": "185.93.223.234"
+        }
+      },
+      "latencyDeltaMs": 7910,
+      "latencyMultiplier": 150.25,
+      "verified": true
+    },
+    {
+      "flowId": "bsc_chain_block",
+      "label": "BSC Testnet Chain ID & Head Block",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "clearnet": {
+        "flowId": "bsc_chain_block",
+        "label": "BSC Testnet Chain ID & Head Block",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "clearnet",
+        "ok": true,
+        "latencyMs": 65,
+        "summary": "Chain 97 (0x61), Block #150647824",
+        "data": {
+          "chainId": 97,
+          "chainIdHex": "0x61",
+          "blockNumber": 150647824
+        }
+      },
+      "mixnet": {
+        "flowId": "bsc_chain_block",
+        "label": "BSC Testnet Chain ID & Head Block",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "mixnet",
+        "ok": true,
+        "latencyMs": 9560,
+        "summary": "Chain 97 (0x61), Block #150647844",
+        "data": {
+          "chainId": 97,
+          "chainIdHex": "0x61",
+          "blockNumber": 150647844
+        }
+      },
+      "latencyDeltaMs": 9495,
+      "latencyMultiplier": 147.08,
+      "verified": true
+    },
+    {
+      "flowId": "wallet_balance_nonce",
+      "label": "BSC Wallet Balance & Nonce Lookup",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "clearnet": {
+        "flowId": "wallet_balance_nonce",
+        "label": "BSC Wallet Balance & Nonce Lookup",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "clearnet",
+        "ok": true,
+        "latencyMs": 71,
+        "summary": "278043.644017 tBNB, nonce 1",
+        "data": {
+          "address": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "balanceWei": "278043644016589727344948",
+          "balanceTbnb": "278043.644017",
+          "nonce": 1
+        }
+      },
+      "mixnet": {
+        "flowId": "wallet_balance_nonce",
+        "label": "BSC Wallet Balance & Nonce Lookup",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "mixnet",
+        "ok": true,
+        "latencyMs": 2924,
+        "summary": "278043.644017 tBNB, nonce 1",
+        "data": {
+          "address": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "balanceWei": "278043644016589727344948",
+          "balanceTbnb": "278043.644017",
+          "nonce": 1
+        }
+      },
+      "latencyDeltaMs": 2853,
+      "latencyMultiplier": 41.18,
+      "verified": true
+    },
+    {
+      "flowId": "wbnb_contract_read",
+      "label": "BEP-20 Contract Read (WBNB Testnet)",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "clearnet": {
+        "flowId": "wbnb_contract_read",
+        "label": "BEP-20 Contract Read (WBNB Testnet)",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "clearnet",
+        "ok": true,
+        "latencyMs": 96,
+        "summary": "WBNB (dec 18), supply 278043.64",
+        "data": {
+          "contract": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "symbol": "WBNB",
+          "decimals": 18,
+          "totalSupply": "278043.64",
+          "holderAddress": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "holderBalance": "42.9876"
+        }
+      },
+      "mixnet": {
+        "flowId": "wbnb_contract_read",
+        "label": "BEP-20 Contract Read (WBNB Testnet)",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "mixnet",
+        "ok": true,
+        "latencyMs": 3527,
+        "summary": "WBNB (dec 18), supply 278043.64",
+        "data": {
+          "contract": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "symbol": "WBNB",
+          "decimals": 18,
+          "totalSupply": "278043.64",
+          "holderAddress": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "holderBalance": "42.9876"
+        }
+      },
+      "latencyDeltaMs": 3431,
+      "latencyMultiplier": 36.74,
+      "verified": true
+    },
+    {
+      "flowId": "tx_gas_simulation",
+      "label": "Gas Fee & Offline Signed Tx Simulation",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "clearnet": {
+        "flowId": "tx_gas_simulation",
+        "label": "Gas Fee & Offline Signed Tx Simulation",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "clearnet",
+        "ok": true,
+        "latencyMs": 91,
+        "summary": "21000 gas @ 0.100 gwei (signed offline)",
+        "data": {
+          "fromAddress": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "toAddress": "0x000000000000000000000000000000000000dEaD",
+          "gasLimit": "21000",
+          "gasPriceGwei": "0.100",
+          "estimatedFeeTbnb": "0.0000021",
+          "ephemeralSigner": "0x4c1A878df35339e3af32332c8C721d8d12Ef0eE7",
+          "signedTxPrefix": "0x01f86561808405f5e100..."
+        }
+      },
+      "mixnet": {
+        "flowId": "tx_gas_simulation",
+        "label": "Gas Fee & Offline Signed Tx Simulation",
+        "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+        "transport": "mixnet",
+        "ok": true,
+        "latencyMs": 4865,
+        "summary": "21000 gas @ 0.100 gwei (signed offline)",
+        "data": {
+          "fromAddress": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "toAddress": "0x000000000000000000000000000000000000dEaD",
+          "gasLimit": "21000",
+          "gasPriceGwei": "0.100",
+          "estimatedFeeTbnb": "0.0000021",
+          "ephemeralSigner": "0x8268451C2a451eCbf0CA6fba75294e9c66590C7c",
+          "signedTxPrefix": "0x01f86561808405f5e100..."
+        }
+      },
+      "latencyDeltaMs": 4774,
+      "latencyMultiplier": 53.46,
+      "verified": true
+    }
+  ],
+  "summary": {
+    "totalFlows": 5,
+    "mixnetCoveredFlows": 5,
+    "coveragePercent": 100,
+    "medianClearnetLatencyMs": 71,
+    "medianMixnetLatencyMs": 4865,
+    "verdict": "PASS"
+  }
+}
