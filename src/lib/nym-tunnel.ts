@@ -2,7 +2,6 @@ import {
   setupMixTunnel,
   mixFetch,
   mixGetUrl,
-  getTunnelState,
   disconnectMixTunnel,
 } from "@nymproject/mix-fetch";
 import { FetchRequest, JsonRpcProvider, Network } from "ethers";
@@ -43,16 +42,15 @@ function getTracker(): TunnelTracker {
 
 export function getNymTunnelStatus(): TunnelStatus {
   const tracker = getTracker();
-  let rawState = "disconnected";
-  try {
-    rawState = String(getTunnelState());
-  } catch {
-    rawState = tracker.connected ? "connected" : "disconnected";
-  }
+  const state = tracker.connected
+    ? "connected"
+    : tracker.setupPromise
+      ? "connecting"
+      : "disconnected";
 
   return {
-    connected: tracker.connected || rawState === "connected" || rawState === "ready",
-    state: rawState,
+    connected: tracker.connected,
+    state,
     setupLatencyMs: tracker.setupLatencyMs,
     connectedAt: tracker.connectedAt,
     lastError: tracker.lastError,
