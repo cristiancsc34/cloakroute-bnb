@@ -2,6 +2,12 @@
 
 Network-layer privacy cockpit for BNB Smart Chain agents and treasury workflows. Built for the **BNB Chain Privacy Hackathon** targeting the **Nym: Network Privacy for Wallets, Apps and Agents ($10,000)** track on **BSC Testnet (Chain ID 97)** at **$0 cost**.
 
+## Live Demo & Pitch Video
+
+- **Live App (Vercel):** https://cloakroute-bnb.vercel.app
+- **Web Video Player:** https://cloakroute-bnb.vercel.app/demo
+- **Direct MP4 (GitHub Release v1.0.0-demo):** https://github.com/cristiancsc34/cloakroute-bnb/releases/download/v1.0.0-demo/cloakroute-bnb-pitch.mp4
+
 ## Problem & Solution
 
 On-chain privacy tools do not hide network metadata. Whenever a wallet, treasury dashboard, or autonomous agent queries a BNB Smart Chain RPC endpoint or price/balance API over clearnet, the RPC operator and network observers can correlate the caller's origin IP address with wallet addresses, contract reads, and transaction submission timing.
